@@ -15,7 +15,7 @@ declare namespace Cloudflare {
 		GOOGLE_CLIENT_SECRET: SecretsStoreSecret;
 		RESEND_API_KEY: SecretsStoreSecret;
 		CF_VERSION_METADATA: WorkerVersionMetadata;
-		BETTER_AUTH_TRUSTED_ORIGINS: "https://danmaku.weeblify.app,https://danmaku-staging.weeblify.app,https://api.danmaku-staging.weeblify.app";
+		BETTER_AUTH_TRUSTED_ORIGINS: "https://danmaku.weeblify.app,https://danmaku-staging.weeblify.app,https://api.danmaku-staging.weeblify.app,https://*.danmaku-preview.weeblify.app";
 		EMAIL_FROM: "Danmaku Anywhere <hello@danmaku.weeblify.app>";
 		ENVIRONMENT: string;
 		DANDANPLAY_API_HOST: string;
@@ -36,7 +36,7 @@ declare namespace Cloudflare {
 		GOOGLE_CLIENT_SECRET: SecretsStoreSecret;
 		RESEND_API_KEY: SecretsStoreSecret;
 		CF_VERSION_METADATA: WorkerVersionMetadata;
-		BETTER_AUTH_TRUSTED_ORIGINS: "https://danmaku.weeblify.app,https://api.danmaku.weeblify.app";
+		BETTER_AUTH_TRUSTED_ORIGINS: "https://danmaku.weeblify.app,https://api.danmaku.weeblify.app,https://*.danmaku-preview.weeblify.app";
 		EMAIL_FROM: "Danmaku Anywhere <hello@danmaku.weeblify.app>";
 		ENVIRONMENT: string;
 		DANDANPLAY_API_HOST: string;
@@ -57,7 +57,7 @@ declare namespace Cloudflare {
 		GOOGLE_CLIENT_SECRET: SecretsStoreSecret;
 		RESEND_API_KEY: SecretsStoreSecret;
 		CF_VERSION_METADATA: WorkerVersionMetadata;
-		BETTER_AUTH_TRUSTED_ORIGINS: "https://danmaku.weeblify.app,https://danmaku-staging.weeblify.app,https://api.danmaku-staging.weeblify.app" | "https://danmaku.weeblify.app,https://api.danmaku.weeblify.app" | "https://danmaku.weeblify.app,https://danmaku-staging.weeblify.app,https://api.danmaku-staging.weeblify.app,http://localhost:4200";
+		BETTER_AUTH_TRUSTED_ORIGINS: "https://danmaku.weeblify.app,https://danmaku-staging.weeblify.app,https://api.danmaku-staging.weeblify.app,https://*.danmaku-preview.weeblify.app" | "https://danmaku.weeblify.app,https://api.danmaku.weeblify.app,https://*.danmaku-preview.weeblify.app" | "https://danmaku.weeblify.app,https://danmaku-staging.weeblify.app,https://api.danmaku-staging.weeblify.app,http://localhost:4200,https://*.danmaku-preview.weeblify.app";
 		EMAIL_FROM: "Danmaku Anywhere <hello@danmaku.weeblify.app>";
 		ENVIRONMENT: string;
 		DANDANPLAY_API_HOST: string;

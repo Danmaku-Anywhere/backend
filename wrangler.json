@@ -18,8 +18,8 @@
   },
   "vars": {
     "ENVIRONMENT": "dev",
-    "ALLOWED_ORIGIN": "https://danmaku.weeblify.app,https://danmaku-staging.weeblify.app,http://localhost:4200",
-    "BETTER_AUTH_TRUSTED_ORIGINS": "https://danmaku.weeblify.app,https://danmaku-staging.weeblify.app,https://api.danmaku-staging.weeblify.app,http://localhost:4200",
+    "ALLOWED_ORIGIN": "https://danmaku.weeblify.app,https://danmaku-staging.weeblify.app,http://localhost:4200,https://*.danmaku-preview.weeblify.app",
+    "BETTER_AUTH_TRUSTED_ORIGINS": "https://danmaku.weeblify.app,https://danmaku-staging.weeblify.app,https://api.danmaku-staging.weeblify.app,http://localhost:4200,https://*.danmaku-preview.weeblify.app",
     "GEMINI_MODEL": "gemini-flash-lite-latest",
     "BETTER_AUTH_URL": "https://api.danmaku-staging.weeblify.app",
     "GOOGLE_CLIENT_ID": "",
@@ -94,8 +94,8 @@
       },
       "vars": {
         "ENVIRONMENT": "staging",
-        "ALLOWED_ORIGIN": "https://danmaku.weeblify.app,https://danmaku-staging.weeblify.app,http://localhost:4200",
-        "BETTER_AUTH_TRUSTED_ORIGINS": "https://danmaku.weeblify.app,https://danmaku-staging.weeblify.app,https://api.danmaku-staging.weeblify.app",
+        "ALLOWED_ORIGIN": "https://danmaku.weeblify.app,https://danmaku-staging.weeblify.app,http://localhost:4200,https://*.danmaku-preview.weeblify.app",
+        "BETTER_AUTH_TRUSTED_ORIGINS": "https://danmaku.weeblify.app,https://danmaku-staging.weeblify.app,https://api.danmaku-staging.weeblify.app,https://*.danmaku-preview.weeblify.app",
         "GEMINI_MODEL": "gemini-flash-lite-latest",
         "BETTER_AUTH_URL": "https://api.danmaku-staging.weeblify.app",
         "GOOGLE_CLIENT_ID": "",
@@ -175,8 +175,8 @@
       },
       "vars": {
         "ENVIRONMENT": "production",
-        "ALLOWED_ORIGIN": "https://danmaku.weeblify.app",
-        "BETTER_AUTH_TRUSTED_ORIGINS": "https://danmaku.weeblify.app,https://api.danmaku.weeblify.app",
+        "ALLOWED_ORIGIN": "https://danmaku.weeblify.app,https://*.danmaku-preview.weeblify.app",
+        "BETTER_AUTH_TRUSTED_ORIGINS": "https://danmaku.weeblify.app,https://api.danmaku.weeblify.app,https://*.danmaku-preview.weeblify.app",
         "GEMINI_MODEL": "gemini-flash-lite-latest",
         "BETTER_AUTH_URL": "https://api.danmaku.weeblify.app",
         "GOOGLE_CLIENT_ID": "",

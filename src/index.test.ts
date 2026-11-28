@@ -91,4 +91,46 @@ describe('Basic functionality', () => {
       'https://example.com'
     )
   })
+  describe('wildcard allowed origin', () => {
+    const PREVIEW_PATTERN = 'https://*.danmaku-preview.weeblify.app'
+
+    function preflight(origin: string) {
+      return makeUnitTestRequest(
+        new Request('http://example.com/', {
+          method: 'OPTIONS',
+          headers: { Origin: origin },
+        })
+      )
+    }
+
+    it.each([
+      'https://feature-x.danmaku-preview.weeblify.app',
+      'https://abc123.danmaku-preview.weeblify.app',
+    ])('allows %s', async (origin) => {
+      env.ALLOWED_ORIGIN = `https://example.com,${PREVIEW_PATTERN}`
+
+      const response = await preflight(origin)
+
+      expect(response.headers.get('Access-Control-Allow-Origin')).toBe(origin)
+    })
+
+    it.each([
+      'http://feature-x.danmaku-preview.weeblify.app',
+      'https://danmaku-preview.weeblify.app',
+      'https://a.b.danmaku-preview.weeblify.app',
+      'https://evil.com/.danmaku-preview.weeblify.app',
+      'https://x.danmaku-preview.weeblify.app.evil.com',
+      'https://xdanmaku-preview.weeblify.app',
+      'https://x.danmaku-previewxweeblify.app',
+      'https://x.danmaku-preview.weeblify.app:8443',
+    ])('rejects %s', async (origin) => {
+      env.ALLOWED_ORIGIN = `https://example.com,${PREVIEW_PATTERN}`
+
+      const response = await preflight(origin)
+
+      expect(response.headers.get('Access-Control-Allow-Origin')).toBe(
+        'https://example.com'
+      )
+    })
+  })
 })
