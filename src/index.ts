@@ -13,6 +13,7 @@ import { requestLogger } from '@/middleware/requestLogger'
 import { setContext } from '@/middleware/setContext'
 import { danDanPlay } from '@/routes/api/ddp/danDanPlay'
 import { llmLegacy } from '@/routes/api/llm/routes'
+import { isAllowedOrigin } from '@/utils/allowedOrigin'
 import { getIsTestEnv } from '@/utils/getIsTestEnv'
 import { api } from './routes/api/routes'
 import { serializeError } from './utils/serializeError'
@@ -27,7 +28,11 @@ app.use(
   cors({
     origin: (origin, c) => {
       const allowedOrigins = c.env.ALLOWED_ORIGIN.split(',')
-      if (allowedOrigins.includes(origin)) {
+      if (
+        allowedOrigins.some((allowed: string) =>
+          isAllowedOrigin(origin, allowed)
+        )
+      ) {
         return origin
       }
       return allowedOrigins[0]

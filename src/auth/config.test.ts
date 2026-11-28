@@ -55,4 +55,19 @@ describe('trustedOrigins wired into betterAuth', () => {
     expect(response.status).toBe(200)
     expect(body.success).toBe(true)
   })
+  it('accepts a preview origin and rejects a look-alike for a wildcard entry', async () => {
+    const auth = createTestAuth(
+      parseTrustedOrigins('https://*.danmaku-preview.weeblify.app')
+    )
+
+    const accepted = await auth.handler(
+      signOutRequest('https://feature-x.danmaku-preview.weeblify.app')
+    )
+    const rejected = await auth.handler(
+      signOutRequest('https://x.danmaku-preview.weeblify.app.evil.com')
+    )
+
+    expect(accepted.status).toBe(200)
+    expect(rejected.status).toBe(403)
+  })
 })
