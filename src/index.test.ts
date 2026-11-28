@@ -123,6 +123,7 @@ describe('Basic functionality', () => {
       'https://xdanmaku-preview.weeblify.app',
       'https://x.danmaku-previewxweeblify.app',
       'https://x.danmaku-preview.weeblify.app:8443',
+      'https://.danmaku-preview.weeblify.app',
     ])('rejects %s', async (origin) => {
       env.ALLOWED_ORIGIN = `https://example.com,${PREVIEW_PATTERN}`
 

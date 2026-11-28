@@ -176,7 +176,7 @@
       "vars": {
         "ENVIRONMENT": "production",
         "ALLOWED_ORIGIN": "https://danmaku.weeblify.app,https://*.danmaku-preview.weeblify.app",
-        "BETTER_AUTH_TRUSTED_ORIGINS": "https://danmaku.weeblify.app,https://api.danmaku.weeblify.app,https://*.danmaku-preview.weeblify.app",
+        "BETTER_AUTH_TRUSTED_ORIGINS": "https://danmaku.weeblify.app,https://api.danmaku.weeblify.app",
         "GEMINI_MODEL": "gemini-flash-lite-latest",
         "BETTER_AUTH_URL": "https://api.danmaku.weeblify.app",
         "GOOGLE_CLIENT_ID": "",
