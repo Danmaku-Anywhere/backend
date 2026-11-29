@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+
 import { parseTrustedOrigins } from '@/auth/trustedOrigins'
 
 describe('parseTrustedOrigins', () => {

@@ -1,11 +1,11 @@
 pre-commit:
   commands:
     lint:
-      glob: "*.{js,ts,cjs,mjs,cts,mts,jsx,tsx}"
+      glob: '*.{js,ts,cjs,mjs,cts,mts,jsx,tsx}'
       run: pnpm exec oxlint --fix {staged_files}
       stage_fixed: true
     format:
-      glob: "*.{js,ts,cjs,mjs,cts,mts,jsx,tsx,json,jsonc,md,yml,yaml}"
+      glob: '*.{js,ts,cjs,mjs,cts,mts,jsx,tsx,json,jsonc,md,yml,yaml}'
       run: pnpm exec oxfmt --no-error-on-unmatched-pattern {staged_files}
       stage_fixed: true
 

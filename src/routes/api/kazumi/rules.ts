@@ -1,5 +1,6 @@
 import { describeRoute, resolver, validator } from 'hono-openapi'
 import { z } from 'zod'
+
 import { factory } from '@/factory'
 
 export const rulesRouter = factory.createApp()

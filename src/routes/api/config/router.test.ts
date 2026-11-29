@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+
 import { makeUnitTestRequest } from '@/test-utils/makeUnitTestRequest'
 
 describe('Config router', () => {

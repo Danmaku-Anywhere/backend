@@ -1,8 +1,9 @@
-import { env } from 'cloudflare:test'
 import { betterAuth } from 'better-auth'
 import { drizzleAdapter } from 'better-auth/adapters/drizzle'
+import { env } from 'cloudflare:test'
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
+
 import { parseTrustedOrigins } from '@/auth/trustedOrigins'
 import { getOrCreateDb } from '@/db'
 

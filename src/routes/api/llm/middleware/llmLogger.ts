@@ -1,4 +1,5 @@
 import * as Sentry from '@sentry/cloudflare'
+
 import { factory } from '@/factory'
 
 export const useLLMLogger = factory.createMiddleware(async (c, next) => {

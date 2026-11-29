@@ -1,4 +1,5 @@
 import { factory } from '@/factory'
+
 import { llm } from './routes'
 
 export const llmRouter = factory.createApp()

@@ -1,5 +1,6 @@
 import { ApiError } from '@google/genai'
 import { HTTPException } from 'hono/http-exception'
+
 import { factory } from '@/factory'
 
 export function toHttpException(error: ApiError) {

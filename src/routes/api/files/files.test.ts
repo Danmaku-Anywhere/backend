@@ -1,8 +1,9 @@
-import { describe, expect, it } from 'vitest'
-import { makeUnitTestRequest } from '@/test-utils/makeUnitTestRequest'
-import '@/test-utils/mockBindings'
 import { env } from 'cloudflare:test'
+import { describe, expect, it } from 'vitest'
+
+import '@/test-utils/mockBindings'
 import { createTestUrl } from '@/test-utils/createTestUrl'
+import { makeUnitTestRequest } from '@/test-utils/makeUnitTestRequest'
 
 const IncomingRequest = Request
 

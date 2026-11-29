@@ -1,4 +1,5 @@
 import * as Sentry from '@sentry/cloudflare'
+
 import { factory } from '@/factory'
 
 export const tagService = factory.createMiddleware((c, next) => {

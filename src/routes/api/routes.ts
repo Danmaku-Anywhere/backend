@@ -1,5 +1,6 @@
 import { factory } from '@/factory'
 import { tagService } from '@/middleware/tagService'
+
 import { authRouter } from './auth/router'
 import { backupRouter } from './backup/router'
 import { bangumiRouter } from './bangumi/router'

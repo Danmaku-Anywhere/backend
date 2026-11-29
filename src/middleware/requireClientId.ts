@@ -1,4 +1,5 @@
 import { HTTPException } from 'hono/http-exception'
+
 import { factory } from '@/factory'
 
 export const requireClientId = factory.createMiddleware(async (c, next) => {

@@ -1,6 +1,7 @@
 import { betterAuth } from 'better-auth'
 import { drizzleAdapter } from 'better-auth/adapters/drizzle'
 import { admin, bearer, jwt, openAPI } from 'better-auth/plugins'
+
 import { ac, adminRole, moderatorRole, userRole } from '@/auth/permissions'
 import { parseTrustedOrigins } from '@/auth/trustedOrigins'
 import { getOrCreateDb } from '@/db'
