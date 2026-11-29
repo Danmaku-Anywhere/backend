@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
+
 import { factory } from '@/factory'
 import { makeUnitTestRequest } from '@/test-utils/makeUnitTestRequest'
+
 import { noStoreDefault } from './noStoreDefault'
 
 describe('noStoreDefault', () => {

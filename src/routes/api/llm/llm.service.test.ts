@@ -1,6 +1,8 @@
 import { env } from 'cloudflare:test'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+
 import '@/test-utils/mockBindings'
+
 import { extractTitleWithGemini } from './llm.service'
 import { v2GenerationConfig, v2Prompt } from './prompt'
 

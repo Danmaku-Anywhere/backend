@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+
 import type { AuthSession } from '@/auth/types'
 import { hasAuthCredential, resolveAuthSession } from '@/middleware/authContext'
 

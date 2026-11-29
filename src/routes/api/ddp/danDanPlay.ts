@@ -1,6 +1,7 @@
 import * as Sentry from '@sentry/cloudflare'
 import { describeRoute, resolver, validator } from 'hono-openapi'
 import z from 'zod'
+
 import { factory } from '@/factory'
 
 const sentryTagMiddleware = factory.createMiddleware(async (c, next) => {

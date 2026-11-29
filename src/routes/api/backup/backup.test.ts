@@ -1,13 +1,15 @@
-import { beforeEach, describe, expect, it } from 'vitest'
-import type { AuthUser } from '@/auth/types'
-import { makeUnitTestRequest } from '@/test-utils/makeUnitTestRequest'
-import '@/test-utils/mockBindings'
 import { env } from 'cloudflare:test'
+import { beforeEach, describe, expect, it } from 'vitest'
+
+import type { AuthUser } from '@/auth/types'
+import '@/test-utils/mockBindings'
 import { getOrCreateDb } from '@/db'
 import { user } from '@/db/schema/auth'
 import { userBackups } from '@/db/schema/backup'
 import { factory } from '@/factory'
 import { createTestUrl } from '@/test-utils/createTestUrl'
+import { makeUnitTestRequest } from '@/test-utils/makeUnitTestRequest'
+
 import { backupRouter } from './router'
 
 const IncomingRequest = Request
@@ -18,7 +20,7 @@ interface CreateBackupResponse {
 }
 
 interface ListBackupsResponse {
-  backups: Array<{ id: string; createdAt: number }>
+  backups: { id: string; createdAt: number }[]
 }
 
 describe('Backup API', () => {

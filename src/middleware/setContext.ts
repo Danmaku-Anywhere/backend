@@ -1,4 +1,5 @@
 import * as Sentry from '@sentry/cloudflare'
+
 import type { AuthSessionData, AuthUser } from '@/auth/types'
 import { type Database, getOrCreateDb } from '@/db'
 import { factory } from '@/factory'

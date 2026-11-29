@@ -1,4 +1,5 @@
 import { Resend } from 'resend'
+
 import type { EmailService, SendEmailParams } from './types'
 
 /**
@@ -29,7 +30,9 @@ export class ResendEmailService implements EmailService {
       subject: params.subject,
       html,
     }
-    if (text) payload.text = text
+    if (text) {
+      payload.text = text
+    }
 
     console.log('Sending email to', to)
     const { error, data } = await this.resend.emails.send(payload)

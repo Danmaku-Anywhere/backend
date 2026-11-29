@@ -1,10 +1,12 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
-import type { AuthUser } from '@/auth/types'
-import { makeUnitTestRequest } from '@/test-utils/makeUnitTestRequest'
-import '@/test-utils/mockBindings'
 import { env } from 'cloudflare:test'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+
+import type { AuthUser } from '@/auth/types'
+import '@/test-utils/mockBindings'
 import { factory } from '@/factory'
 import { createTestUrl } from '@/test-utils/createTestUrl'
+import { makeUnitTestRequest } from '@/test-utils/makeUnitTestRequest'
+
 import { ddpRouter } from './router'
 
 describe('DanDanPlay API', () => {

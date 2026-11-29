@@ -1,7 +1,9 @@
 import type { Handler, Hono } from 'hono'
 import { beforeEach, describe, expect, it, type Mock, vi } from 'vitest'
+
 import { factory } from '@/factory'
 import { makeUnitTestRequest } from '@/test-utils/makeUnitTestRequest'
+
 import { useCache } from './cache'
 
 describe('Cache Middleware', () => {

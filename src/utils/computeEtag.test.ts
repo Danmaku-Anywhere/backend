@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+
 import { computeEtag } from '../../src/utils/computeEtag'
 
 describe('computeEtag', () => {

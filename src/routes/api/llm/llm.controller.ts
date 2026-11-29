@@ -2,6 +2,7 @@ import type { GenerateContentConfig } from '@google/genai'
 import type { Context } from 'hono'
 import { validator } from 'hono-openapi'
 import { z } from 'zod'
+
 import { extractTitleWithGemini } from './llm.service'
 
 const extractTitleSchema = z.object({

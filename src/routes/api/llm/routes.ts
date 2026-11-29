@@ -1,9 +1,11 @@
 import { describeRoute, resolver } from 'hono-openapi'
 import { z } from 'zod'
+
 import { factory } from '@/factory'
 import { useCache } from '@/middleware/cache'
 import { useGeminiErrorHandler } from '@/routes/api/llm/middleware/geminiErrorHandler'
 import { useLLMLogger } from '@/routes/api/llm/middleware/llmLogger'
+
 import {
   handleExtractTitle,
   handleExtractTitleLegacy,

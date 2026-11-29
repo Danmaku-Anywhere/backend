@@ -1,5 +1,6 @@
 import { factory } from '@/factory'
 import { useCache } from '@/middleware/cache'
+
 import { bangumiProxy } from './bangumi'
 
 export const bangumiRouter = factory.createApp()

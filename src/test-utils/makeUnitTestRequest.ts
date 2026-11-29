@@ -4,6 +4,7 @@ import {
   waitOnExecutionContext,
 } from 'cloudflare:test'
 import type { Hono } from 'hono'
+
 import worker from '@/index'
 
 interface MakeUnitTestRequestOptions {

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+
 import type { AuthUser } from '@/auth/types'
 import { factory } from '@/factory'
 import { requireAuth } from '@/middleware/requireAuth'

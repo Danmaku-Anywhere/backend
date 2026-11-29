@@ -1,7 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { makeUnitTestRequest } from '@/test-utils/makeUnitTestRequest'
-import '@/test-utils/mockBindings'
+
 import { createTestUrl } from '@/test-utils/createTestUrl'
+import '@/test-utils/mockBindings'
+import { makeUnitTestRequest } from '@/test-utils/makeUnitTestRequest'
 
 const IncomingRequest = Request
 

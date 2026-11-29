@@ -1,4 +1,5 @@
 import { logger } from 'hono/logger'
+
 import { factory } from '@/factory'
 
 const honoLogger = logger()

@@ -1,6 +1,7 @@
 import { Hono } from 'hono'
 import { describeRoute, resolver, validator } from 'hono-openapi'
 import { z } from 'zod'
+
 import { requireClientId } from '@/middleware/requireClientId'
 
 export const filesRouter = new Hono<{ Bindings: Env }>()

@@ -1,7 +1,9 @@
 import { ApiError } from '@google/genai'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+
 import '@/test-utils/mockBindings'
 import { makeUnitTestRequest } from '@/test-utils/makeUnitTestRequest'
+
 import { toHttpException } from './geminiErrorHandler'
 
 describe('toHttpException', () => {
