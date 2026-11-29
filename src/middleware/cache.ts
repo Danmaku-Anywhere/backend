@@ -1,4 +1,5 @@
 import type { Context, HonoRequest } from 'hono'
+
 import { factory } from '@/factory'
 import { sha256, tryCatch } from '@/utils'
 import { computeEtag } from '@/utils/computeEtag'
@@ -60,7 +61,9 @@ const defaultGetCacheKey = async (c: Context, methods: string[]) => {
 }
 
 function parseCacheControl(header?: string): RequestCacheControl {
-  if (!header) return {}
+  if (!header) {
+    return {}
+  }
 
   const directives: RequestCacheControl = {}
   for (const part of header.split(',')) {

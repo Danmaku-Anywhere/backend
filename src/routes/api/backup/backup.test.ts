@@ -18,7 +18,7 @@ interface CreateBackupResponse {
 }
 
 interface ListBackupsResponse {
-  backups: Array<{ id: string; createdAt: number }>
+  backups: { id: string; createdAt: number }[]
 }
 
 describe('Backup API', () => {
