@@ -17,6 +17,11 @@ describe('toHttpException', () => {
 
   it.each([
     [429, 429, 'Rate limit exceeded, please try again later.'],
+    [
+      402,
+      503,
+      'AI service is temporarily unavailable, please try again later.',
+    ],
     [400, 500, 'Failed to extract title'],
     [401, 500, 'Failed to extract title'],
     [403, 500, 'Failed to extract title'],
@@ -69,6 +74,11 @@ describe('Gemini errors through the app', () => {
 
   it.each([
     [429, 429, 'Rate limit exceeded, please try again later.'],
+    [
+      402,
+      503,
+      'AI service is temporarily unavailable, please try again later.',
+    ],
     [401, 500, 'Failed to extract title'],
     [500, 500, 'Failed to extract title'],
   ])(

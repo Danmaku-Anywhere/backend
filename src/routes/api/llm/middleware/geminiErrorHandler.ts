@@ -12,6 +12,12 @@ export function toHttpException(error: ApiError) {
       message: 'Rate limit exceeded, please try again later.',
     })
   }
+  if (error.status === 402) {
+    console.error('Gemini prepaid credits are depleted')
+    return new HTTPException(503, {
+      message: 'AI service is temporarily unavailable, please try again later.',
+    })
+  }
   return new HTTPException(500, { message: 'Failed to extract title' })
 }
 

@@ -60,6 +60,9 @@ llm.post(
       429: {
         description: 'Rate limit exceeded',
       },
+      503: {
+        description: 'AI service temporarily unavailable',
+      },
     },
   }),
   validateTitleInputOpenApi,
