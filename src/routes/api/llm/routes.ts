@@ -61,7 +61,8 @@ llm.post(
         description: 'Rate limit exceeded',
       },
       503: {
-        description: 'AI service temporarily unavailable',
+        description:
+          'AI service unavailable, or not offered in the caller region',
       },
     },
   }),

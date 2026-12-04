@@ -18,6 +18,17 @@ export function toHttpException(error: ApiError) {
       message: 'AI service is temporarily unavailable, please try again later.',
     })
   }
+  // Gemini checks where the call comes from, which is the Cloudflare data
+  // center that ran this Worker, usually the one nearest the user. It refuses
+  // some regions, such as Hong Kong.
+  if (
+    error.status === 400 &&
+    error.message.includes('User location is not supported')
+  ) {
+    return new HTTPException(503, {
+      message: 'AI service is not available in your region.',
+    })
+  }
   return new HTTPException(500, { message: 'Failed to extract title' })
 }
 

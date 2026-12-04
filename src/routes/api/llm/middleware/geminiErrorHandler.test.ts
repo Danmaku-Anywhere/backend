@@ -34,6 +34,24 @@ describe('toHttpException', () => {
     expect(result.status).toBe(status)
     expect(result.message).toBe(message)
   })
+
+  it('maps an unsupported location to HTTP 503', () => {
+    const result = toHttpException(
+      new ApiError({
+        message: JSON.stringify({
+          error: {
+            code: 400,
+            message: 'User location is not supported for the API use.',
+            status: 'FAILED_PRECONDITION',
+          },
+        }),
+        status: 400,
+      })
+    )
+
+    expect(result.status).toBe(503)
+    expect(result.message).toBe('AI service is not available in your region.')
+  })
 })
 
 describe('Gemini errors through the app', () => {
@@ -46,12 +64,12 @@ describe('Gemini errors through the app', () => {
     vi.restoreAllMocks()
   })
 
-  function stubGemini(status: number) {
+  function stubGemini(status: number, message = 'upstream') {
     vi.stubGlobal(
       'fetch',
       vi.fn(async () => {
         return new Response(
-          JSON.stringify({ error: { code: status, message: 'upstream' } }),
+          JSON.stringify({ error: { code: status, message } }),
           { status, headers: { 'Content-Type': 'application/json' } }
         )
       })
@@ -92,4 +110,16 @@ describe('Gemini errors through the app', () => {
       expect(result.body).toEqual({ message, success: false })
     }
   )
+
+  it('answers an unsupported location with HTTP 503', async () => {
+    stubGemini(400, 'User location is not supported for the API use.')
+
+    const result = await extractTitle('<title>unsupported location</title>')
+
+    expect(result.status).toBe(503)
+    expect(result.body).toEqual({
+      message: 'AI service is not available in your region.',
+      success: false,
+    })
+  })
 })
