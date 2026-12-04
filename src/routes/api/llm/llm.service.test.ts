@@ -1,46 +1,18 @@
 import { env } from 'cloudflare:test'
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 
-import '@/test-utils/mockBindings'
+import { aiRun, aiResponse } from '@/test-utils/mockBindings'
 
-import { extractTitleWithGemini } from './llm.service'
+import { AiUpstreamError, TITLE_MODEL, extractTitleWithAi } from './llm.service'
 import { v2GenerationConfig, v2Prompt } from './prompt'
 
-type GeminiRequestBody = {
-  contents: unknown
-  systemInstruction: { parts: unknown }
-  generationConfig: unknown
-}
-
-function geminiResponse(text: string) {
-  return new Response(
-    JSON.stringify({
-      candidates: [
-        {
-          content: { parts: [{ text }], role: 'model' },
-          finishReason: 'STOP',
-          index: 0,
-        },
-      ],
-    }),
-    { status: 200, headers: { 'Content-Type': 'application/json' } }
-  )
-}
-
-describe('extractTitleWithGemini', () => {
-  let fetchSpy: ReturnType<typeof vi.fn>
-
-  beforeEach(() => {
-    fetchSpy = vi.fn(async () => geminiResponse('{"title":"Bluey"}'))
-    vi.stubGlobal('fetch', fetchSpy)
-  })
-
+describe('extractTitleWithAi', () => {
   afterEach(() => {
-    vi.unstubAllGlobals()
+    aiRun.mockReset()
   })
 
   function run() {
-    return extractTitleWithGemini({
+    return extractTitleWithAi({
       env,
       input: '<title>Bluey S01 E01</title>',
       systemInstruction: v2Prompt,
@@ -48,68 +20,44 @@ describe('extractTitleWithGemini', () => {
     })
   }
 
-  async function sentRequest() {
-    const [target, init] = fetchSpy.mock.calls[0]
-    const request = new Request(target, init)
-    return {
-      url: request.url,
-      method: request.method,
-      headers: request.headers,
-      body: await request.json<GeminiRequestBody>(),
-    }
-  }
+  it('runs the title model through the AI Gateway with the prompt, input and schema', async () => {
+    aiRun.mockResolvedValue(aiResponse('{"title":"Bluey"}'))
 
-  it('posts to the AI Gateway google-ai-studio v1beta generateContent URL', async () => {
     await run()
 
-    const { url, method } = await sentRequest()
-    expect(method).toBe('POST')
-    expect(url).toBe(
-      `https://gateway.ai.cloudflare.com/v1/da-ai-gateway-id/da-ai-gateway-name/google-ai-studio/v1beta/models/${env.GEMINI_MODEL}:generateContent`
-    )
-  })
-
-  it('sends the api key, prompt, input and generation config', async () => {
-    await run()
-
-    const { headers, body } = await sentRequest()
-    expect(headers.get('x-goog-api-key')).toBe('gemini-api')
-    expect(body.contents).toEqual([
-      { role: 'user', parts: [{ text: '<title>Bluey S01 E01</title>' }] },
-    ])
-    expect(body.systemInstruction.parts).toEqual([{ text: v2Prompt }])
-    expect(body.generationConfig).toMatchObject({
+    expect(aiRun).toHaveBeenCalledTimes(1)
+    const [model, inputs, options] = aiRun.mock.calls[0]
+    expect(model).toBe(TITLE_MODEL)
+    expect(inputs).toMatchObject({
+      messages: [
+        { role: 'system', content: v2Prompt },
+        { role: 'user', content: '<title>Bluey S01 E01</title>' },
+      ],
       temperature: 0.75,
-      responseMimeType: 'application/json',
-      responseSchema: { type: 'OBJECT' },
+      response_format: {
+        type: 'json_schema',
+        json_schema: v2GenerationConfig.schema,
+      },
+      chat_template_kwargs: { thinking: false },
     })
+    expect(options).toEqual({ gateway: { id: 'da-ai-gateway-name' } })
   })
 
-  it('returns the parsed JSON text of the response', async () => {
+  it('returns the parsed JSON content of the response', async () => {
+    aiRun.mockResolvedValue(aiResponse('{"title":"Bluey"}'))
+
     await expect(run()).resolves.toEqual({ title: 'Bluey' })
   })
 
-  it('throws when the response is not JSON', async () => {
-    fetchSpy.mockImplementation(async () => geminiResponse('not json'))
+  it('throws AiUpstreamError when the response is not JSON', async () => {
+    aiRun.mockResolvedValue(aiResponse('not json'))
 
-    await expect(run()).rejects.toThrow(SyntaxError)
+    await expect(run()).rejects.toBeInstanceOf(AiUpstreamError)
   })
 
-  it('throws ApiError carrying the upstream status on a failed response', async () => {
-    fetchSpy.mockImplementation(
-      async () =>
-        new Response(
-          JSON.stringify({ error: { code: 429, message: 'quota' } }),
-          {
-            status: 429,
-            headers: { 'Content-Type': 'application/json' },
-          }
-        )
-    )
+  it('throws AiUpstreamError when the AI binding fails', async () => {
+    aiRun.mockRejectedValue(new Error('3040: Capacity temporarily exceeded'))
 
-    await expect(run()).rejects.toMatchObject({
-      name: 'ApiError',
-      status: 429,
-    })
+    await expect(run()).rejects.toBeInstanceOf(AiUpstreamError)
   })
 })

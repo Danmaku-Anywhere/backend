@@ -20,7 +20,6 @@
     "ENVIRONMENT": "dev",
     "ALLOWED_ORIGIN": "https://danmaku.weeblify.app,https://danmaku-staging.weeblify.app,http://localhost:4200,https://*.danmaku-preview.weeblify.app",
     "BETTER_AUTH_TRUSTED_ORIGINS": "https://danmaku.weeblify.app,https://danmaku-staging.weeblify.app,https://api.danmaku-staging.weeblify.app,http://localhost:4200,https://*.danmaku-preview.weeblify.app",
-    "GEMINI_MODEL": "gemini-flash-lite-latest",
     "BETTER_AUTH_URL": "https://api.danmaku-staging.weeblify.app",
     "GOOGLE_CLIENT_ID": "",
     "EMAIL_FROM": "Danmaku Anywhere <hello@danmaku.weeblify.app>"
@@ -29,16 +28,6 @@
     "binding": "CF_VERSION_METADATA"
   },
   "secrets_store_secrets": [
-    {
-      "binding": "DANMAKU_GEMINI_API_KEY",
-      "store_id": "4a9ca50edba84431879f34b0b67f9998",
-      "secret_name": "DANMAKU_GEMINI_API_KEY_STG"
-    },
-    {
-      "binding": "DA_AI_GATEWAY_ID",
-      "store_id": "4a9ca50edba84431879f34b0b67f9998",
-      "secret_name": "DA_AI_GATEWAY_ID_STG"
-    },
     {
       "binding": "DA_AI_GATEWAY_NAME",
       "store_id": "4a9ca50edba84431879f34b0b67f9998",
@@ -96,7 +85,6 @@
         "ENVIRONMENT": "staging",
         "ALLOWED_ORIGIN": "https://danmaku.weeblify.app,https://danmaku-staging.weeblify.app,http://localhost:4200,https://*.danmaku-preview.weeblify.app",
         "BETTER_AUTH_TRUSTED_ORIGINS": "https://danmaku.weeblify.app,https://danmaku-staging.weeblify.app,https://api.danmaku-staging.weeblify.app,https://*.danmaku-preview.weeblify.app",
-        "GEMINI_MODEL": "gemini-flash-lite-latest",
         "BETTER_AUTH_URL": "https://api.danmaku-staging.weeblify.app",
         "GOOGLE_CLIENT_ID": "",
         "EMAIL_FROM": "Danmaku Anywhere <hello@danmaku.weeblify.app>"
@@ -105,16 +93,6 @@
         "binding": "CF_VERSION_METADATA"
       },
       "secrets_store_secrets": [
-        {
-          "binding": "DANMAKU_GEMINI_API_KEY",
-          "store_id": "4a9ca50edba84431879f34b0b67f9998",
-          "secret_name": "DANMAKU_GEMINI_API_KEY_STG"
-        },
-        {
-          "binding": "DA_AI_GATEWAY_ID",
-          "store_id": "4a9ca50edba84431879f34b0b67f9998",
-          "secret_name": "DA_AI_GATEWAY_ID_STG"
-        },
         {
           "binding": "DA_AI_GATEWAY_NAME",
           "store_id": "4a9ca50edba84431879f34b0b67f9998",
@@ -163,7 +141,11 @@
           "service": "ddp-microservice-staging"
         }
       ],
-      "ratelimits": []
+      "ratelimits": [],
+      "ai": {
+        "binding": "AI",
+        "remote": true
+      }
     },
     "production": {
       "observability": {
@@ -177,7 +159,6 @@
         "ENVIRONMENT": "production",
         "ALLOWED_ORIGIN": "https://danmaku.weeblify.app,https://*.danmaku-preview.weeblify.app",
         "BETTER_AUTH_TRUSTED_ORIGINS": "https://danmaku.weeblify.app,https://api.danmaku.weeblify.app",
-        "GEMINI_MODEL": "gemini-flash-lite-latest",
         "BETTER_AUTH_URL": "https://api.danmaku.weeblify.app",
         "GOOGLE_CLIENT_ID": "",
         "EMAIL_FROM": "Danmaku Anywhere <hello@danmaku.weeblify.app>"
@@ -186,16 +167,6 @@
         "binding": "CF_VERSION_METADATA"
       },
       "secrets_store_secrets": [
-        {
-          "binding": "DANMAKU_GEMINI_API_KEY",
-          "store_id": "4a9ca50edba84431879f34b0b67f9998",
-          "secret_name": "DANMAKU_GEMINI_API_KEY"
-        },
-        {
-          "binding": "DA_AI_GATEWAY_ID",
-          "store_id": "4a9ca50edba84431879f34b0b67f9998",
-          "secret_name": "DA_AI_GATEWAY_ID"
-        },
         {
           "binding": "DA_AI_GATEWAY_NAME",
           "store_id": "4a9ca50edba84431879f34b0b67f9998",
@@ -243,7 +214,15 @@
           "service": "ddp-microservice-production"
         }
       ],
-      "ratelimits": []
+      "ratelimits": [],
+      "ai": {
+        "binding": "AI",
+        "remote": true
+      }
     }
+  },
+  "ai": {
+    "binding": "AI",
+    "remote": true
   }
 }

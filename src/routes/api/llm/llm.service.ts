@@ -1,35 +1,67 @@
-import { type GenerateContentConfig, GoogleGenAI } from '@google/genai'
+import type { TitleGenerationConfig } from './prompt'
+
+export const TITLE_MODEL = '@cf/deepseek-ai/deepseek-v4.1-flash-1017'
+
+export class AiUpstreamError extends Error {
+  override name = 'AiUpstreamError'
+}
+
+type ChatCompletion = {
+  choices?: { message?: { content?: string | null } }[]
+}
+
+// The generated AiModels map does not list this model yet.
+type TitleModelBinding = {
+  run(
+    model: typeof TITLE_MODEL,
+    inputs: Record<string, unknown>,
+    options: AiOptions
+  ): Promise<ChatCompletion>
+}
 
 type ExtractTitleParams = {
   env: Env
   input: string
   systemInstruction: string
-  generationConfig: GenerateContentConfig
+  generationConfig: TitleGenerationConfig
 }
 
-export async function extractTitleWithGemini({
+export async function extractTitleWithAi({
   env,
   input,
   systemInstruction,
   generationConfig,
 }: ExtractTitleParams) {
-  const GEMINI_API_KEY = await env.DANMAKU_GEMINI_API_KEY.get()
-  const DA_AI_GATEWAY_NAME = await env.DA_AI_GATEWAY_NAME.get()
-  const DA_AI_GATEWAY_ID = await env.DA_AI_GATEWAY_ID.get()
+  const gatewayId = await env.DA_AI_GATEWAY_NAME.get()
+  const { schema, temperature, topP, topK, maxTokens } = generationConfig
 
-  const ai = new GoogleGenAI({
-    apiKey: GEMINI_API_KEY,
-    httpOptions: {
-      baseUrl: `https://gateway.ai.cloudflare.com/v1/${DA_AI_GATEWAY_ID}/${DA_AI_GATEWAY_NAME}/google-ai-studio`,
-      apiVersion: 'v1beta',
-    },
-  })
+  let completion: ChatCompletion
+  try {
+    const ai = env.AI as unknown as TitleModelBinding
+    completion = await ai.run(
+      TITLE_MODEL,
+      {
+        messages: [
+          { role: 'system', content: systemInstruction },
+          { role: 'user', content: input },
+        ],
+        response_format: { type: 'json_schema', json_schema: schema },
+        temperature,
+        top_p: topP,
+        top_k: topK,
+        max_tokens: maxTokens,
+        chat_template_kwargs: { thinking: false },
+      },
+      { gateway: { id: gatewayId } }
+    )
+  } catch (cause) {
+    throw new AiUpstreamError('Workers AI request failed', { cause })
+  }
 
-  const response = await ai.models.generateContent({
-    model: env.GEMINI_MODEL,
-    contents: input,
-    config: { ...generationConfig, systemInstruction },
-  })
-
-  return JSON.parse(response.text ?? '')
+  const content = completion.choices?.[0]?.message?.content ?? ''
+  try {
+    return JSON.parse(content)
+  } catch (cause) {
+    throw new AiUpstreamError('Model did not return JSON', { cause })
+  }
 }

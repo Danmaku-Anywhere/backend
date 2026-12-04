@@ -1,35 +1,27 @@
-import { type GenerateContentConfig, Type } from '@google/genai'
+export type TitleGenerationConfig = {
+  schema: Record<string, unknown>
+  temperature: number
+  topP?: number
+  topK?: number
+  maxTokens: number
+}
 
 export const v1Prompt =
   'Given the HTML below, infer the currently playing show, and return the following information about the show:\ntitle: The title of the show, do not include season or episode number\nseason: The season of the show, if available. The season may not be numeric.\nepisode: The episode number. Return 1 if not available.\naltTitles: Any known alternative titles of the show, for example in other languages\nepisodeTitle: The title of the single episode, if available\n\nIf no show is detected, return an empty title'
 
-export const v1GenerationConfig: GenerateContentConfig = {
+export const v1GenerationConfig: TitleGenerationConfig = {
   temperature: 1,
   topP: 0.95,
   topK: 40,
-  maxOutputTokens: 1024,
-  responseMimeType: 'application/json',
-  responseSchema: {
-    type: Type.OBJECT,
+  maxTokens: 1024,
+  schema: {
+    type: 'object',
     properties: {
-      title: {
-        type: Type.STRING,
-      },
-      episode: {
-        type: Type.NUMBER,
-      },
-      season: {
-        type: Type.STRING,
-      },
-      altTitles: {
-        type: Type.ARRAY,
-        items: {
-          type: Type.STRING,
-        },
-      },
-      episodeTitle: {
-        type: Type.STRING,
-      },
+      title: { type: 'string' },
+      episode: { type: 'number' },
+      season: { type: 'string' },
+      altTitles: { type: 'array', items: { type: 'string' } },
+      episodeTitle: { type: 'string' },
     },
     required: ['title', 'episode'],
   },
@@ -43,31 +35,18 @@ episode: The numeric episode number, be sure to include it if one is available.
 altTitles: A list of other possible titles found in the HTML.
 episodeTitle: The title of the singular episode, if available.`
 
-export const v2GenerationConfig: GenerateContentConfig = {
+export const v2GenerationConfig: TitleGenerationConfig = {
   temperature: 0.75,
-  responseMimeType: 'application/json',
-  responseSchema: {
-    type: Type.OBJECT,
+  maxTokens: 1024,
+  schema: {
+    type: 'object',
     required: ['isShow', 'title', 'episode', 'altTitles', 'episodeTitle'],
     properties: {
-      isShow: {
-        type: Type.BOOLEAN,
-      },
-      title: {
-        type: Type.STRING,
-      },
-      episode: {
-        type: Type.NUMBER,
-      },
-      altTitles: {
-        type: Type.ARRAY,
-        items: {
-          type: Type.STRING,
-        },
-      },
-      episodeTitle: {
-        type: Type.STRING,
-      },
+      isShow: { type: 'boolean' },
+      title: { type: 'string' },
+      episode: { type: 'number' },
+      altTitles: { type: 'array', items: { type: 'string' } },
+      episodeTitle: { type: 'string' },
     },
   },
 }
