@@ -1,5 +1,5 @@
 import { env } from 'cloudflare:test'
-import { vi } from 'vitest'
+import { type Mock, vi } from 'vitest'
 
 const createSecretMock = (value: string) => {
   return {
@@ -7,6 +7,11 @@ const createSecretMock = (value: string) => {
   }
 }
 
-env.DANMAKU_GEMINI_API_KEY = createSecretMock('gemini-api')
-env.DA_AI_GATEWAY_ID = createSecretMock('da-ai-gateway-id')
+export const aiRun: Mock = vi.fn()
+
+export const aiResponse = (content: string) => ({
+  choices: [{ index: 0, message: { role: 'assistant', content } }],
+})
+
 env.DA_AI_GATEWAY_NAME = createSecretMock('da-ai-gateway-name')
+env.AI = { run: aiRun } as unknown as Ai

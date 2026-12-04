@@ -4,16 +4,6 @@ const LOCAL_SECRET_STORE_ID = '4a9ca50edba84431879f34b0b67f9998'
 
 const LOCAL_SECRETS = [
   {
-    name: 'DANMAKU_GEMINI_API_KEY_STG',
-    scope: 'workers',
-    value: 'gemini-api',
-  },
-  {
-    name: 'DA_AI_GATEWAY_ID_STG',
-    scope: 'workers',
-    value: 'da-ai-gateway-id',
-  },
-  {
     name: 'DA_AI_GATEWAY_NAME_STG',
     scope: 'workers',
     value: 'da-ai-gateway-name',

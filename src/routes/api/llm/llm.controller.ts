@@ -1,9 +1,9 @@
-import type { GenerateContentConfig } from '@google/genai'
 import type { Context } from 'hono'
 import { validator } from 'hono-openapi'
 import { z } from 'zod'
 
-import { extractTitleWithGemini } from './llm.service'
+import { extractTitleWithAi } from './llm.service'
+import type { TitleGenerationConfig } from './prompt'
 
 const extractTitleSchema = z.object({
   input: z
@@ -18,11 +18,11 @@ type ExtractTitleValidated = z.infer<typeof extractTitleSchema>
 
 export function handleExtractTitle(
   prompt: string,
-  config: GenerateContentConfig
+  config: TitleGenerationConfig
 ) {
   return async (c: Context<{ Bindings: Env }>) => {
     const { input } = c.req.valid('json' as never) as ExtractTitleValidated
-    const result = await extractTitleWithGemini({
+    const result = await extractTitleWithAi({
       env: c.env,
       input,
       systemInstruction: prompt,
@@ -34,11 +34,11 @@ export function handleExtractTitle(
 
 export function handleExtractTitleLegacy(
   prompt: string,
-  config: GenerateContentConfig
+  config: TitleGenerationConfig
 ) {
   return async (c: Context<{ Bindings: Env }>) => {
     const { input } = await c.req.json<{ input: string }>()
-    const result = await extractTitleWithGemini({
+    const result = await extractTitleWithAi({
       env: c.env,
       input,
       systemInstruction: prompt,

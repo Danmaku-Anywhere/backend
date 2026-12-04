@@ -3,7 +3,7 @@ import { z } from 'zod'
 
 import { factory } from '@/factory'
 import { useCache } from '@/middleware/cache'
-import { useGeminiErrorHandler } from '@/routes/api/llm/middleware/geminiErrorHandler'
+import { useAiErrorHandler } from '@/routes/api/llm/middleware/aiErrorHandler'
 import { useLLMLogger } from '@/routes/api/llm/middleware/llmLogger'
 
 import {
@@ -26,8 +26,8 @@ const useLLMCache = useCache({
 export const llmLegacy = factory.createApp()
 export const llm = factory.createApp()
 
-llmLegacy.use('*', useLLMLogger, useLLMCache, useGeminiErrorHandler())
-llm.use('*', useLLMLogger, useLLMCache, useGeminiErrorHandler())
+llmLegacy.use('*', useLLMLogger, useLLMCache, useAiErrorHandler())
+llm.use('*', useLLMLogger, useLLMCache, useAiErrorHandler())
 
 llmLegacy.post(
   '/extractTitle',
@@ -59,6 +59,10 @@ llm.post(
       },
       429: {
         description: 'Rate limit exceeded',
+      },
+      503: {
+        description:
+          'AI service unavailable, or not offered in the caller region',
       },
     },
   }),

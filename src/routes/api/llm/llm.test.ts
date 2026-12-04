@@ -1,27 +1,10 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
 import { createTestUrl } from '@/test-utils/createTestUrl'
-import '@/test-utils/mockBindings'
 import { makeUnitTestRequest } from '@/test-utils/makeUnitTestRequest'
+import { aiResponse, aiRun } from '@/test-utils/mockBindings'
 
 const IncomingRequest = Request
-
-// The Gemini SDK posts to the AI gateway via the global `fetch`. Stubbing it
-// lets the real SDK parse a real generateContent payload, so we exercise the
-// service + controller + cache wiring instead of a hand-faked SDK chain.
-const geminiResponse = (text: string) =>
-  new Response(
-    JSON.stringify({
-      candidates: [
-        {
-          content: { parts: [{ text }], role: 'model' },
-          finishReason: 'STOP',
-          index: 0,
-        },
-      ],
-    }),
-    { status: 200, headers: { 'Content-Type': 'application/json' } }
-  )
 
 describe('LLM API', () => {
   const extraTitleInput =
@@ -36,23 +19,16 @@ describe('LLM API', () => {
     `<!--${runId}-${marker}-->${extraTitleInput}`
   const differentInput = `<!--${runId}-different-->\n<meta name="description" content="Different anime content">\n<title>Different Anime Title</title>`
 
-  let fetchSpy: ReturnType<typeof vi.fn>
-
   beforeEach(() => {
-    fetchSpy = vi.fn(async () => geminiResponse('{}'))
-    vi.stubGlobal('fetch', fetchSpy)
+    aiRun.mockResolvedValue(aiResponse('{}'))
   })
 
   afterEach(() => {
-    vi.unstubAllGlobals()
+    aiRun.mockReset()
   })
 
-  // A Response body can only be read once, so return a fresh instance per call
-  // (the cache-miss test fetches twice).
   const mockLLMResult = (result: unknown) => {
-    fetchSpy.mockImplementation(async () =>
-      geminiResponse(JSON.stringify(result))
-    )
+    aiRun.mockResolvedValue(aiResponse(JSON.stringify(result)))
   }
 
   it('extracts title via the legacy /proxy/gemini route', async () => {
@@ -73,7 +49,7 @@ describe('LLM API', () => {
     expect(response.status).toBe(200)
     const data = await response.json()
     expect(data).toHaveProperty('success', true)
-    expect(fetchSpy).toHaveBeenCalledTimes(1)
+    expect(aiRun).toHaveBeenCalledTimes(1)
   })
 
   it('extracts title from HTML v2', async () => {
@@ -105,7 +81,7 @@ describe('LLM API', () => {
 
     const cacheControl = response.headers.get('Cache-Control')
     expect(cacheControl).toContain('max-age=')
-    expect(fetchSpy).toHaveBeenCalledTimes(1)
+    expect(aiRun).toHaveBeenCalledTimes(1)
   })
 
   it('cache works - cache hit', async () => {
@@ -126,7 +102,7 @@ describe('LLM API', () => {
     const response1 = await makeUnitTestRequest(request1)
 
     expect(response1.status).toBe(200)
-    expect(fetchSpy).toHaveBeenCalledTimes(1)
+    expect(aiRun).toHaveBeenCalledTimes(1)
 
     // Second identical request - should hit cache, not call the LLM again
     const request2 = new IncomingRequest(
@@ -142,7 +118,7 @@ describe('LLM API', () => {
     const response2 = await makeUnitTestRequest(request2)
 
     expect(response2.status).toBe(200)
-    expect(fetchSpy).toHaveBeenCalledTimes(1)
+    expect(aiRun).toHaveBeenCalledTimes(1)
   })
 
   it('cache works - cache miss', async () => {
@@ -184,7 +160,7 @@ describe('LLM API', () => {
     const response2 = await makeUnitTestRequest(request2)
 
     expect(response2.status).toBe(200)
-    expect(fetchSpy).toHaveBeenCalledTimes(2)
+    expect(aiRun).toHaveBeenCalledTimes(2)
   })
 
   it.each([
@@ -241,7 +217,7 @@ describe('LLM API', () => {
         expect(data).toHaveProperty('success', false)
       }
 
-      expect(fetchSpy).not.toHaveBeenCalled()
+      expect(aiRun).not.toHaveBeenCalled()
     }
   )
 })
