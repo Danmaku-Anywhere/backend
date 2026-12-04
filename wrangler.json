@@ -20,6 +20,7 @@
     "ENVIRONMENT": "dev",
     "ALLOWED_ORIGIN": "https://danmaku.weeblify.app,https://danmaku-staging.weeblify.app,http://localhost:4200,https://*.danmaku-preview.weeblify.app",
     "BETTER_AUTH_TRUSTED_ORIGINS": "https://danmaku.weeblify.app,https://danmaku-staging.weeblify.app,https://api.danmaku-staging.weeblify.app,http://localhost:4200,https://*.danmaku-preview.weeblify.app",
+    "AI_MODEL": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
     "BETTER_AUTH_URL": "https://api.danmaku-staging.weeblify.app",
     "GOOGLE_CLIENT_ID": "",
     "EMAIL_FROM": "Danmaku Anywhere <hello@danmaku.weeblify.app>"
@@ -85,6 +86,7 @@
         "ENVIRONMENT": "staging",
         "ALLOWED_ORIGIN": "https://danmaku.weeblify.app,https://danmaku-staging.weeblify.app,http://localhost:4200,https://*.danmaku-preview.weeblify.app",
         "BETTER_AUTH_TRUSTED_ORIGINS": "https://danmaku.weeblify.app,https://danmaku-staging.weeblify.app,https://api.danmaku-staging.weeblify.app,https://*.danmaku-preview.weeblify.app",
+        "AI_MODEL": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
         "BETTER_AUTH_URL": "https://api.danmaku-staging.weeblify.app",
         "GOOGLE_CLIENT_ID": "",
         "EMAIL_FROM": "Danmaku Anywhere <hello@danmaku.weeblify.app>"
@@ -159,6 +161,7 @@
         "ENVIRONMENT": "production",
         "ALLOWED_ORIGIN": "https://danmaku.weeblify.app,https://*.danmaku-preview.weeblify.app",
         "BETTER_AUTH_TRUSTED_ORIGINS": "https://danmaku.weeblify.app,https://api.danmaku.weeblify.app",
+        "AI_MODEL": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
         "BETTER_AUTH_URL": "https://api.danmaku.weeblify.app",
         "GOOGLE_CLIENT_ID": "",
         "EMAIL_FROM": "Danmaku Anywhere <hello@danmaku.weeblify.app>"

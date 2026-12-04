@@ -1,7 +1,5 @@
 import type { TitleGenerationConfig } from './prompt'
 
-export const TITLE_MODEL = '@cf/deepseek-ai/deepseek-v4.1-flash-1017'
-
 export class AiUpstreamError extends Error {
   override name = 'AiUpstreamError'
 }
@@ -10,10 +8,10 @@ type ChatCompletion = {
   choices?: { message?: { content?: string | null } }[]
 }
 
-// The generated AiModels map does not list this model yet.
+// The model id comes from config, so it can't be checked against AiModels.
 type TitleModelBinding = {
   run(
-    model: typeof TITLE_MODEL,
+    model: string,
     inputs: Record<string, unknown>,
     options: AiOptions
   ): Promise<ChatCompletion>
@@ -39,7 +37,7 @@ export async function extractTitleWithAi({
   try {
     const ai = env.AI as unknown as TitleModelBinding
     completion = await ai.run(
-      TITLE_MODEL,
+      env.AI_MODEL,
       {
         messages: [
           { role: 'system', content: systemInstruction },
@@ -50,7 +48,8 @@ export async function extractTitleWithAi({
         top_p: topP,
         top_k: topK,
         max_tokens: maxTokens,
-        chat_template_kwargs: { thinking: false },
+        // DeepSeek reads `thinking`, Qwen and Gemma read `enable_thinking`.
+        chat_template_kwargs: { thinking: false, enable_thinking: false },
       },
       { gateway: { id: gatewayId } }
     )

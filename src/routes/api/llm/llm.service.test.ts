@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 
 import { aiRun, aiResponse } from '@/test-utils/mockBindings'
 
-import { AiUpstreamError, TITLE_MODEL, extractTitleWithAi } from './llm.service'
+import { AiUpstreamError, extractTitleWithAi } from './llm.service'
 import { v2GenerationConfig, v2Prompt } from './prompt'
 
 describe('extractTitleWithAi', () => {
@@ -20,14 +20,15 @@ describe('extractTitleWithAi', () => {
     })
   }
 
-  it('runs the title model through the AI Gateway with the prompt, input and schema', async () => {
+  it('runs the configured model through the AI Gateway with the prompt, input and schema', async () => {
     aiRun.mockResolvedValue(aiResponse('{"title":"Bluey"}'))
 
     await run()
 
     expect(aiRun).toHaveBeenCalledTimes(1)
     const [model, inputs, options] = aiRun.mock.calls[0]
-    expect(model).toBe(TITLE_MODEL)
+    expect(model).toBe(env.AI_MODEL)
+    expect(env.AI_MODEL).toBe('@cf/deepseek-ai/deepseek-v4.1-flash-1017')
     expect(inputs).toMatchObject({
       messages: [
         { role: 'system', content: v2Prompt },
@@ -38,7 +39,7 @@ describe('extractTitleWithAi', () => {
         type: 'json_schema',
         json_schema: v2GenerationConfig.schema,
       },
-      chat_template_kwargs: { thinking: false },
+      chat_template_kwargs: { thinking: false, enable_thinking: false },
     })
     expect(options).toEqual({ gateway: { id: 'da-ai-gateway-name' } })
   })

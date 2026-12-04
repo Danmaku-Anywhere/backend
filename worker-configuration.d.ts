@@ -20,6 +20,7 @@ declare namespace Cloudflare {
 		DANDANPLAY_API_HOST: string;
 		DANDANPLAY_APP_ID: string;
 		ALLOWED_ORIGIN: string;
+		AI_MODEL: string;
 		BETTER_AUTH_URL: string;
 		GOOGLE_CLIENT_ID: string;
 		DDP_SERVICE: Fetcher /* ddp-microservice-staging */;
@@ -39,6 +40,7 @@ declare namespace Cloudflare {
 		DANDANPLAY_API_HOST: string;
 		DANDANPLAY_APP_ID: string;
 		ALLOWED_ORIGIN: string;
+		AI_MODEL: string;
 		BETTER_AUTH_URL: string;
 		GOOGLE_CLIENT_ID: string;
 		DDP_SERVICE: Fetcher /* ddp-microservice-prod */;
@@ -58,6 +60,7 @@ declare namespace Cloudflare {
 		DANDANPLAY_API_HOST: string;
 		DANDANPLAY_APP_ID: string;
 		ALLOWED_ORIGIN: string;
+		AI_MODEL: string;
 		BETTER_AUTH_URL: string;
 		GOOGLE_CLIENT_ID: string;
 		DDP_SERVICE: Fetcher /* ddp-microservice-staging */ | Fetcher /* ddp-microservice-prod */;
@@ -68,7 +71,7 @@ type StringifyValues<EnvType extends Record<string, unknown>> = {
 	[Binding in keyof EnvType]: EnvType[Binding] extends string ? EnvType[Binding] : string;
 };
 declare namespace NodeJS {
-	interface ProcessEnv extends StringifyValues<Pick<Cloudflare.Env, "BETTER_AUTH_TRUSTED_ORIGINS" | "EMAIL_FROM" | "ENVIRONMENT" | "DANDANPLAY_API_HOST" | "DANDANPLAY_APP_ID" | "ALLOWED_ORIGIN" | "BETTER_AUTH_URL" | "GOOGLE_CLIENT_ID">> {}
+	interface ProcessEnv extends StringifyValues<Pick<Cloudflare.Env, "BETTER_AUTH_TRUSTED_ORIGINS" | "EMAIL_FROM" | "ENVIRONMENT" | "DANDANPLAY_API_HOST" | "DANDANPLAY_APP_ID" | "ALLOWED_ORIGIN" | "AI_MODEL" | "BETTER_AUTH_URL" | "GOOGLE_CLIENT_ID">> {}
 }
 
 // Begin runtime types
