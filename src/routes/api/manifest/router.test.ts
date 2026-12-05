@@ -4,7 +4,7 @@ import { createTestUrl } from '@/test-utils/createTestUrl'
 import { makeUnitTestRequest } from '@/test-utils/makeUnitTestRequest'
 
 const dangoBaseUrl =
-  'https://raw.githubusercontent.com/Danmaku-Anywhere/dango/v0.10.1/packages/dango-manifests'
+  'https://raw.githubusercontent.com/Danmaku-Anywhere/dango/v0.12.0/packages/dango-manifests'
 
 describe('Manifest API', () => {
   afterEach(() => {
@@ -16,11 +16,11 @@ describe('Manifest API', () => {
       packageVersion: '0.2.0',
       manifests: [
         {
-          id: 'builtin:bilibili',
-          name: 'Bilibili',
+          id: 'tencent',
+          name: 'Tencent',
           version: '0.2.0',
           apiVersion: 1,
-          file: 'src/manifests/builtin-bilibili.json',
+          file: 'src/manifests/tencent.json',
         },
       ],
     }
@@ -44,7 +44,7 @@ describe('Manifest API', () => {
   })
 
   it('proxies a manifest file from the dango repo (GET /file)', async () => {
-    const mockManifest = { id: 'builtin:bilibili', name: 'Bilibili' }
+    const mockManifest = { id: 'tencent', name: 'Tencent' }
 
     const fetchSpy = vi
       .spyOn(globalThis, 'fetch')
@@ -54,19 +54,19 @@ describe('Manifest API', () => {
 
     const request = new Request(
       createTestUrl('/manifest/file', {
-        query: { file: 'src/manifests/builtin-bilibili.json' },
+        query: { file: 'src/manifests/tencent.json' },
       })
     )
     const response = await makeUnitTestRequest(request)
 
     expect(response.status).toBe(200)
     expect(fetchSpy).toHaveBeenCalledWith(
-      `${dangoBaseUrl}/src/manifests/builtin-bilibili.json`
+      `${dangoBaseUrl}/src/manifests/tencent.json`
     )
     expect(response.headers.get('Cache-Control')).toBe('max-age=900')
 
     const content: any = await response.json()
-    expect(content.id).toBe('builtin:bilibili')
+    expect(content.id).toBe('tencent')
   })
 
   it('returns 400 when file parameter is missing (GET /file)', async () => {
