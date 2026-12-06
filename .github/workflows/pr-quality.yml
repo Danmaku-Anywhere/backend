@@ -42,6 +42,12 @@ jobs:
       - name: Test
         run: pnpm test
 
+      - name: SDK type check, test and build
+        run: |
+          pnpm --filter @danmaku-anywhere/backend-sdk type-check
+          pnpm --filter @danmaku-anywhere/backend-sdk test
+          pnpm --filter @danmaku-anywhere/backend-sdk build
+
   fallow:
     runs-on: ubuntu-latest
 

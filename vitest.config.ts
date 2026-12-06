@@ -1,7 +1,7 @@
 import path from 'node:path'
 
 import { cloudflareTest, readD1Migrations } from '@cloudflare/vitest-plugin'
-import { defineConfig } from 'vitest/config'
+import { configDefaults, defineConfig } from 'vitest/config'
 
 export default defineConfig(async () => {
   const migrationsPath = path.join(import.meta.dirname, 'drizzle')
@@ -28,6 +28,7 @@ export default defineConfig(async () => {
       },
     },
     test: {
+      exclude: [...configDefaults.exclude, 'packages/**'],
       setupFiles: ['./src/test/applyMigrations.ts'],
     },
   }
