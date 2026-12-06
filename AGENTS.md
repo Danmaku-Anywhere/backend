@@ -8,6 +8,8 @@
 - `@danmaku-anywhere/integration-policy` comes from npm and is built in the `Danmaku-Anywhere/danmaku-anywhere` monorepo. Change it there first. The extension reads the policies this Worker serves, and installed extensions can be older or newer than the Worker, so keep changes compatible both ways.
 - The manifest router (`src/routes/api/manifest/router.ts`) pins a dango tag. New manifests reach users only after the tag is bumped and the Worker redeployed.
 - Staging deploys automatically from `master`. Production is not connected to git and is deployed by hand.
+- `packages/sdk` is `@danmaku-anywhere/backend-sdk`, the extension's client for this Worker. A change to a route it calls must stay compatible with SDK versions already in released extensions.
+- The root `vitest` run excludes `packages/`; the SDK has its own `test` script.
 
 ## Rules
 

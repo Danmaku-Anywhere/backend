@@ -1,3 +1,5 @@
+packages:
+  - packages/*
 nodeLinker: isolated
 allowBuilds:
   esbuild: false
