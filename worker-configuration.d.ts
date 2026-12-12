@@ -9,6 +9,7 @@ declare namespace Cloudflare {
 		FILES_BUCKET: R2Bucket;
 		DB: D1Database;
 		AI: Ai;
+		AI_RATE_LIMITER: RateLimit;
 		DA_AI_GATEWAY_NAME: SecretsStoreSecret;
 		BETTER_AUTH_SECRET: SecretsStoreSecret;
 		GOOGLE_CLIENT_SECRET: SecretsStoreSecret;
@@ -29,6 +30,7 @@ declare namespace Cloudflare {
 		FILES_BUCKET: R2Bucket;
 		DB: D1Database;
 		AI: Ai;
+		AI_RATE_LIMITER: RateLimit;
 		DA_AI_GATEWAY_NAME: SecretsStoreSecret;
 		BETTER_AUTH_SECRET: SecretsStoreSecret;
 		GOOGLE_CLIENT_SECRET: SecretsStoreSecret;
@@ -49,6 +51,7 @@ declare namespace Cloudflare {
 		FILES_BUCKET: R2Bucket;
 		DB: D1Database;
 		AI: Ai;
+		AI_RATE_LIMITER: RateLimit;
 		DA_AI_GATEWAY_NAME: SecretsStoreSecret;
 		BETTER_AUTH_SECRET: SecretsStoreSecret;
 		GOOGLE_CLIENT_SECRET: SecretsStoreSecret;

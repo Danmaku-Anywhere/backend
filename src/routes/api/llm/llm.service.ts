@@ -17,19 +17,19 @@ type TitleModelBinding = {
   ): Promise<ChatCompletion>
 }
 
-type ExtractTitleParams = {
+type RunJsonPromptParams = {
   env: Env
   input: string
   systemInstruction: string
   generationConfig: TitleGenerationConfig
 }
 
-export async function extractTitleWithAi({
+export async function runJsonPrompt({
   env,
   input,
   systemInstruction,
   generationConfig,
-}: ExtractTitleParams) {
+}: RunJsonPromptParams) {
   const gatewayId = await env.DA_AI_GATEWAY_NAME.get()
   const { schema, temperature, topP, topK, maxTokens } = generationConfig
 

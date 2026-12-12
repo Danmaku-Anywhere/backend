@@ -70,7 +70,13 @@
       "migrations_dir": "./drizzle"
     }
   ],
-  "ratelimits": [],
+  "ratelimits": [
+    {
+      "name": "AI_RATE_LIMITER",
+      "namespace_id": "1002",
+      "simple": { "limit": 20, "period": 60 }
+    }
+  ],
   "services": [
     {
       "binding": "DDP_SERVICE",
@@ -143,7 +149,13 @@
           "service": "ddp-microservice-staging"
         }
       ],
-      "ratelimits": [],
+      "ratelimits": [
+        {
+          "name": "AI_RATE_LIMITER",
+          "namespace_id": "1003",
+          "simple": { "limit": 20, "period": 60 }
+        }
+      ],
       "ai": {
         "binding": "AI",
         "remote": true
@@ -217,7 +229,13 @@
           "service": "ddp-microservice-production"
         }
       ],
-      "ratelimits": [],
+      "ratelimits": [
+        {
+          "name": "AI_RATE_LIMITER",
+          "namespace_id": "1004",
+          "simple": { "limit": 20, "period": 60 }
+        }
+      ],
       "ai": {
         "binding": "AI",
         "remote": true

@@ -2,8 +2,10 @@ import type { Context } from 'hono'
 import { validator } from 'hono-openapi'
 import { z } from 'zod'
 
-import { extractTitleWithAi } from './llm.service'
+import { enforceAiLimits } from './aiLimits'
+import { runJsonPrompt } from './llm.service'
 import type { TitleGenerationConfig } from './prompt'
+import { aiTasks, zRunTaskRequest } from './tasks'
 
 const extractTitleSchema = z.object({
   input: z
@@ -16,13 +18,33 @@ export const validateTitleInputOpenApi = validator('json', extractTitleSchema)
 
 type ExtractTitleValidated = z.infer<typeof extractTitleSchema>
 
+async function limitResponse(c: Context<{ Bindings: Env }>, cost: number) {
+  const limit = await enforceAiLimits(c, cost)
+  if (limit.allowed) {
+    return null
+  }
+  return c.json(
+    {
+      success: false,
+      error: limit.reason,
+      message: limitMessages[limit.reason],
+    },
+    429,
+    { 'Retry-After': String(limit.retryAfter) }
+  )
+}
+
 export function handleExtractTitle(
   prompt: string,
   config: TitleGenerationConfig
 ) {
   return async (c: Context<{ Bindings: Env }>) => {
     const { input } = c.req.valid('json' as never) as ExtractTitleValidated
-    const result = await extractTitleWithAi({
+    const limited = await limitResponse(c, aiTasks.extractTitle.cost)
+    if (limited) {
+      return limited
+    }
+    const result = await runJsonPrompt({
       env: c.env,
       input,
       systemInstruction: prompt,
@@ -37,8 +59,12 @@ export function handleExtractTitleLegacy(
   config: TitleGenerationConfig
 ) {
   return async (c: Context<{ Bindings: Env }>) => {
-    const { input } = await c.req.json<{ input: string }>()
-    const result = await extractTitleWithAi({
+    const { input } = c.req.valid('json' as never) as ExtractTitleValidated
+    const limited = await limitResponse(c, aiTasks.extractTitle.cost)
+    if (limited) {
+      return limited
+    }
+    const result = await runJsonPrompt({
       env: c.env,
       input,
       systemInstruction: prompt,
@@ -46,4 +72,31 @@ export function handleExtractTitleLegacy(
     })
     return c.json({ result, success: true }, 200)
   }
+}
+
+export const validateRunTask = validator('json', zRunTaskRequest)
+
+export async function handleRunTask(c: Context<{ Bindings: Env }>) {
+  const { task, input } = c.req.valid('json' as never) as z.infer<
+    typeof zRunTaskRequest
+  >
+  const { prompt, generationConfig, cost } = aiTasks[task]
+
+  const limited = await limitResponse(c, cost)
+  if (limited) {
+    return limited
+  }
+
+  const data = await runJsonPrompt({
+    env: c.env,
+    input,
+    systemInstruction: prompt,
+    generationConfig,
+  })
+  return c.json({ success: true, data }, 200)
+}
+
+const limitMessages = {
+  rate_limited: 'Too many AI requests, please slow down.',
+  quota_exceeded: 'Daily AI quota reached, please try again tomorrow.',
 }
