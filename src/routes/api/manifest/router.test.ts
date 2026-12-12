@@ -4,7 +4,7 @@ import { createTestUrl } from '@/test-utils/createTestUrl'
 import { makeUnitTestRequest } from '@/test-utils/makeUnitTestRequest'
 
 const dangoBaseUrl =
-  'https://raw.githubusercontent.com/Danmaku-Anywhere/dango/v0.13.0/packages/dango-manifests'
+  'https://raw.githubusercontent.com/Danmaku-Anywhere/dango/v0.14.0/packages/dango-manifests'
 
 describe('Manifest API', () => {
   afterEach(() => {
