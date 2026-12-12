@@ -7,7 +7,7 @@ import { useCache } from '@/middleware/cache'
 import { requireClientId } from '@/middleware/requireClientId'
 import { useAiErrorHandler } from '@/routes/api/llm/middleware/aiErrorHandler'
 import { useLLMLogger } from '@/routes/api/llm/middleware/llmLogger'
-import { sha256, tryCatch } from '@/utils'
+import { sha256 } from '@/utils'
 
 import {
   handleExtractTitle,
@@ -22,24 +22,16 @@ import {
   v2GenerationConfig,
   v2Prompt,
 } from './prompt'
+import type { zRunTaskRequest } from './tasks'
 
-// Keyed on the fields the task reads, so extra body fields cannot force a
-// paid cache miss.
+// Runs after validation, so the key holds only the fields the task reads and
+// extra body fields cannot force a paid cache miss.
 async function runTaskCacheKey(c: Context) {
-  const [body, err] = await tryCatch(() => c.req.json<unknown>())
-  if (err) {
-    return null
-  }
-  const parsed = zRunTaskCacheFields.safeParse(body)
-  if (!parsed.success) {
-    return null
-  }
+  const body = c.req.valid('json' as never) as z.infer<typeof zRunTaskRequest>
   const url = new URL(c.req.raw.url)
-  url.pathname += sha256(JSON.stringify(parsed.data))
+  url.pathname += sha256(JSON.stringify({ task: body.task, input: body.input }))
   return new Request(url.toString(), { method: 'GET' })
 }
-
-const zRunTaskCacheFields = z.object({ task: z.string(), input: z.string() })
 
 const useLLMCache = useCache({
   methods: ['POST'],
@@ -52,20 +44,10 @@ export const llmV2 = factory.createApp()
 
 llmLegacy.use('*', useLLMLogger, useLLMCache, useAiErrorHandler())
 llm.use('*', useLLMLogger, useLLMCache, useAiErrorHandler())
-llmV2.use(
-  '*',
-  useLLMLogger,
-  useCache({
-    methods: ['POST'],
-    maxAge: 60 * 60 * 24,
-    getCacheKey: runTaskCacheKey,
-  }),
-  useAiErrorHandler()
-)
+llmV2.use('*', useLLMLogger, useAiErrorHandler())
 
 llmLegacy.post(
   '/extractTitle',
-  validateTitleInputOpenApi,
   handleExtractTitleLegacy(v1Prompt, v1GenerationConfig)
 )
 
@@ -134,5 +116,10 @@ llmV2.post(
   }),
   requireClientId,
   validateRunTask,
+  useCache({
+    methods: ['POST'],
+    maxAge: 60 * 60 * 24,
+    getCacheKey: runTaskCacheKey,
+  }),
   handleRunTask
 )

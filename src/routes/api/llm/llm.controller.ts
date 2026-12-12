@@ -1,5 +1,6 @@
 import type { Context } from 'hono'
 import { validator } from 'hono-openapi'
+import { HTTPException } from 'hono/http-exception'
 import { z } from 'zod'
 
 import { enforceAiLimits } from './aiLimits'
@@ -59,14 +60,19 @@ export function handleExtractTitleLegacy(
   config: TitleGenerationConfig
 ) {
   return async (c: Context<{ Bindings: Env }>) => {
-    const { input } = c.req.valid('json' as never) as ExtractTitleValidated
+    const body = await c.req.json<{ input?: unknown }>()
+    if (typeof body.input !== 'string') {
+      throw new HTTPException(400, { message: 'input must be a string' })
+    }
     const limited = await limitResponse(c, aiTasks.extractTitle.cost)
     if (limited) {
       return limited
     }
     const result = await runJsonPrompt({
       env: c.env,
-      input,
+      // Old extension versions send untrimmed page text, so cap it rather
+      // than reject it.
+      input: body.input.slice(0, 4096),
       systemInstruction: prompt,
       generationConfig: config,
     })

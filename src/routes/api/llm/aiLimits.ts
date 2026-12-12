@@ -27,10 +27,17 @@ export function ipLimitKey(ip: string | undefined) {
   if (!ip.includes(':')) {
     return ip
   }
+  const mappedIpv4 = /^::ffff:(\d+\.\d+\.\d+\.\d+)$/i.exec(ip)
+  if (mappedIpv4) {
+    return mappedIpv4[1]
+  }
   const [head, tail = ''] = ip.split('::')
   const headParts = head ? head.split(':') : []
   const tailParts = tail ? tail.split(':') : []
   const missing = 8 - headParts.length - tailParts.length
+  if (missing < 0) {
+    return ip
+  }
   const groups = [...headParts, ...Array(missing).fill('0'), ...tailParts]
   return `${groups
     .slice(0, 4)
@@ -113,9 +120,18 @@ export async function enforceAiLimits(
   const db = c.get('createDb')()
   const day = utcDay(now)
   const charged: QuotaBucket[] = []
+  const refundCharged = () =>
+    Promise.all(charged.map((b) => refund(db, b, day, cost)))
   for (const bucket of getQuotaBuckets(c)) {
-    if (!(await charge(db, bucket, day, cost))) {
-      await Promise.all(charged.map((b) => refund(db, b, day, cost)))
+    let accepted: boolean
+    try {
+      accepted = await charge(db, bucket, day, cost)
+    } catch (error) {
+      await refundCharged()
+      throw error
+    }
+    if (!accepted) {
+      await refundCharged()
       return {
         allowed: false,
         reason: 'quota_exceeded',
