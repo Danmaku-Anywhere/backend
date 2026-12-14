@@ -8,11 +8,9 @@ import { prettyJSON } from 'hono/pretty-json'
 
 import { factory } from '@/factory'
 import { authContext } from '@/middleware/authContext'
-import { useCache } from '@/middleware/cache'
 import { noStoreDefault } from '@/middleware/noStoreDefault'
 import { requestLogger } from '@/middleware/requestLogger'
 import { setContext } from '@/middleware/setContext'
-import { danDanPlay } from '@/routes/api/ddp/danDanPlay'
 import { isAllowedOrigin } from '@/utils/allowedOrigin'
 import { getIsTestEnv } from '@/utils/getIsTestEnv'
 
@@ -79,10 +77,6 @@ app.get(
 )
 
 app.route('/', api)
-
-// legacy routes
-app.use('/proxy/api/*', useCache())
-app.route('/proxy/api', danDanPlay)
 
 app.notFound((c) => {
   return c.json({ message: 'Not Found', success: false }, { status: 404 })
