@@ -19,16 +19,26 @@ describe('LLM API', () => {
     `<!--${runId}-${marker}-->${extraTitleInput}`
   const differentInput = `<!--${runId}-different-->\n<meta name="description" content="Different anime content">\n<title>Different Anime Title</title>`
 
+  const emptyResult = {
+    isShow: false,
+    title: '',
+    episode: 0,
+    altTitles: [],
+    episodeTitle: '',
+  }
+
   beforeEach(() => {
-    aiRun.mockResolvedValue(aiResponse('{}'))
+    aiRun.mockResolvedValue(aiResponse(JSON.stringify(emptyResult)))
   })
 
   afterEach(() => {
     aiRun.mockReset()
   })
 
-  const mockLLMResult = (result: unknown) => {
-    aiRun.mockResolvedValue(aiResponse(JSON.stringify(result)))
+  const mockLLMResult = (result: Partial<typeof emptyResult>) => {
+    aiRun.mockResolvedValue(
+      aiResponse(JSON.stringify({ ...emptyResult, ...result }))
+    )
   }
 
   it('extracts title via the legacy /proxy/gemini route', async () => {

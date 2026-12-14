@@ -3,16 +3,16 @@ import { afterEach, describe, expect, it } from 'vitest'
 
 import { aiRun, aiResponse } from '@/test-utils/mockBindings'
 
-import { AiUpstreamError, extractTitleWithAi } from './llm.service'
+import { AiUpstreamError, runJsonPrompt } from './llm.service'
 import { v2GenerationConfig, v2Prompt } from './prompt'
 
-describe('extractTitleWithAi', () => {
+describe('runJsonPrompt', () => {
   afterEach(() => {
     aiRun.mockReset()
   })
 
   function run() {
-    return extractTitleWithAi({
+    return runJsonPrompt({
       env,
       input: '<title>Bluey S01 E01</title>',
       systemInstruction: v2Prompt,

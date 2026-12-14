@@ -1,4 +1,7 @@
+import type { z } from 'zod'
+
 import type { TitleGenerationConfig } from './prompt'
+import type { AiTask } from './tasks'
 
 export class AiUpstreamError extends Error {
   override name = 'AiUpstreamError'
@@ -17,19 +20,19 @@ type TitleModelBinding = {
   ): Promise<ChatCompletion>
 }
 
-type ExtractTitleParams = {
+type RunJsonPromptParams = {
   env: Env
   input: string
   systemInstruction: string
   generationConfig: TitleGenerationConfig
 }
 
-export async function extractTitleWithAi({
+export async function runJsonPrompt({
   env,
   input,
   systemInstruction,
   generationConfig,
-}: ExtractTitleParams) {
+}: RunJsonPromptParams) {
   const gatewayId = await env.DA_AI_GATEWAY_NAME.get()
   const { schema, temperature, topP, topK, maxTokens } = generationConfig
 
@@ -63,4 +66,27 @@ export async function extractTitleWithAi({
   } catch (cause) {
     throw new AiUpstreamError('Model did not return JSON', { cause })
   }
+}
+
+export async function runAiTask<
+  Input extends z.ZodType,
+  Output extends z.ZodType,
+>(
+  env: Env,
+  task: AiTask<Input, Output>,
+  input: z.infer<Input>
+): Promise<z.infer<Output>> {
+  const raw = await runJsonPrompt({
+    env,
+    input: task.userMessage(input),
+    systemInstruction: task.prompt,
+    generationConfig: task.generationConfig,
+  })
+  const parsed = task.output.safeParse(raw)
+  if (!parsed.success) {
+    throw new AiUpstreamError('Model output did not match the task schema', {
+      cause: parsed.error,
+    })
+  }
+  return parsed.data
 }
