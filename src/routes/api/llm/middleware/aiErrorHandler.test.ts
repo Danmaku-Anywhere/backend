@@ -32,20 +32,17 @@ describe('AI errors through the app', () => {
     success: false,
   }
 
-  it.each(['/proxy/gemini/extractTitle', '/llm/v1/extractTitle'])(
-    'answers 503 on %s when the AI binding fails',
-    async (path) => {
-      aiRun.mockRejectedValue(new Error('3040: Capacity temporarily exceeded'))
+  it('answers 503 when the AI binding fails', async () => {
+    aiRun.mockRejectedValue(new Error('3040: Capacity temporarily exceeded'))
 
-      const result = await extractTitle(
-        path,
-        `<title>binding fails ${path}</title>`
-      )
+    const result = await extractTitle(
+      '/llm/v1/extractTitle',
+      '<title>binding fails</title>'
+    )
 
-      expect(result.status).toBe(503)
-      expect(result.body).toEqual(unavailable)
-    }
-  )
+    expect(result.status).toBe(503)
+    expect(result.body).toEqual(unavailable)
+  })
 
   it('answers 503 when the model does not return JSON', async () => {
     aiRun.mockResolvedValue(aiResponse('not json'))

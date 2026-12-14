@@ -163,23 +163,4 @@ describe('POST /llm/v2/run', () => {
     expect(response.status).toBe(429)
     expect(aiRun).not.toHaveBeenCalled()
   })
-
-  it('caps legacy input at 4096 characters instead of rejecting it', async () => {
-    const client = newClient()
-
-    const response = await makeUnitTestRequest(
-      new Request('http://example.com/proxy/gemini/extractTitle', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'CF-Connecting-IP': client.ip,
-        },
-        body: JSON.stringify({ input: client.input + 'x'.repeat(5000) }),
-      })
-    )
-
-    expect(response.status).toBe(200)
-    const [, inputs] = aiRun.mock.calls[0]
-    expect(inputs.messages[1].content).toHaveLength(4096)
-  })
 })

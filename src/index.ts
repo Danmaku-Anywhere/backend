@@ -13,7 +13,6 @@ import { noStoreDefault } from '@/middleware/noStoreDefault'
 import { requestLogger } from '@/middleware/requestLogger'
 import { setContext } from '@/middleware/setContext'
 import { danDanPlay } from '@/routes/api/ddp/danDanPlay'
-import { llmLegacy } from '@/routes/api/llm/routes'
 import { isAllowedOrigin } from '@/utils/allowedOrigin'
 import { getIsTestEnv } from '@/utils/getIsTestEnv'
 
@@ -84,7 +83,6 @@ app.route('/', api)
 // legacy routes
 app.use('/proxy/api/*', useCache())
 app.route('/proxy/api', danDanPlay)
-app.route('/proxy/gemini', llmLegacy)
 
 app.notFound((c) => {
   return c.json({ message: 'Not Found', success: false }, { status: 404 })

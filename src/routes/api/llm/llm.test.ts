@@ -41,25 +41,17 @@ describe('LLM API', () => {
     )
   }
 
-  it('extracts title via the legacy /proxy/gemini route', async () => {
-    const request = new IncomingRequest(
-      'http://example.com/proxy/gemini/extractTitle',
-      {
+  it('no longer serves the old /proxy/gemini route', async () => {
+    const response = await makeUnitTestRequest(
+      new IncomingRequest('http://example.com/proxy/gemini/extractTitle', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          input: titleInput('legacy'),
-        }),
-      }
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ input: titleInput('legacy') }),
+      })
     )
-    const response = await makeUnitTestRequest(request)
 
-    expect(response.status).toBe(200)
-    const data = await response.json()
-    expect(data).toHaveProperty('success', true)
-    expect(aiRun).toHaveBeenCalledTimes(1)
+    expect(response.status).toBe(404)
+    expect(aiRun).not.toHaveBeenCalled()
   })
 
   it('extracts title from HTML v2', async () => {
