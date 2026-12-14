@@ -74,7 +74,7 @@
     {
       "name": "AI_RATE_LIMITER",
       "namespace_id": "1002",
-      "simple": { "limit": 20, "period": 60 }
+      "simple": { "limit": 5, "period": 60 }
     }
   ],
   "services": [
@@ -153,7 +153,7 @@
         {
           "name": "AI_RATE_LIMITER",
           "namespace_id": "1003",
-          "simple": { "limit": 20, "period": 60 }
+          "simple": { "limit": 5, "period": 60 }
         }
       ],
       "ai": {
@@ -233,7 +233,7 @@
         {
           "name": "AI_RATE_LIMITER",
           "namespace_id": "1004",
-          "simple": { "limit": 20, "period": 60 }
+          "simple": { "limit": 5, "period": 60 }
         }
       ],
       "ai": {

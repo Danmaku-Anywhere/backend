@@ -1,9 +1,16 @@
+import { z } from 'zod'
+
 import type { DanmakuProviderError } from '../exceptions/BaseError.js'
 import { err, ok, type Result } from '../result.js'
 import { getApiStore } from '../shared/store.js'
 import { fetchData } from '../utils/fetchData.js'
-import type { ExtractTitleResponse } from './schema.js'
-import { zExtractTitleResponse } from './schema.js'
+import type {
+  AiTaskInput,
+  AiTaskName,
+  AiTaskOutput,
+  ExtractTitleResponse,
+} from './schema.js'
+import { aiTaskSchemas, zExtractTitleResponse } from './schema.js'
 
 export const extractTitle = async (
   input: string
@@ -36,4 +43,30 @@ export const extractTitle = async (
   }
 
   return ok(res.result)
+}
+
+export const runTask = async <Task extends AiTaskName>(
+  task: Task,
+  input: AiTaskInput<Task>
+): Promise<Result<AiTaskOutput<Task>, DanmakuProviderError>> => {
+  const result = await fetchData({
+    url: `${getApiStore().baseUrl}/llm/v2/run`,
+    body: { task, input },
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    responseSchema: z.object({
+      success: z.literal(true),
+      task: z.literal(task),
+      data: aiTaskSchemas[task].output,
+    }),
+    method: 'POST',
+    isDaRequest: true,
+  })
+
+  if (!result.success) {
+    return result
+  }
+
+  return ok(result.data.data as AiTaskOutput<Task>)
 }

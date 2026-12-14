@@ -6,37 +6,52 @@ import {
   v2Prompt,
 } from './prompt'
 
-type AiTask = {
-  input: z.ZodType<string>
+export type AiTask<Input extends z.ZodType, Output extends z.ZodType> = {
+  input: Input
+  output: Output
   prompt: string
   generationConfig: TitleGenerationConfig
-  cost: number
+  userMessage: (input: z.infer<Input>) => string
+}
+
+function defineTask<Input extends z.ZodType, Output extends z.ZodType>(
+  task: AiTask<Input, Output>
+) {
+  return task
 }
 
 export const aiTasks = {
-  extractTitle: {
+  extractTitle: defineTask({
     input: z
       .string()
       .min(10, 'input is too short')
       .max(4096, 'input is too long'),
+    output: z.object({
+      isShow: z.boolean(),
+      title: z.string(),
+      episode: z.number(),
+      altTitles: z.array(z.string()),
+      episodeTitle: z.string(),
+    }),
     prompt: v2Prompt,
     generationConfig: v2GenerationConfig,
-    cost: 1,
-  },
-} satisfies Record<string, AiTask>
+    userMessage: (input) => input,
+  }),
+}
 
-export type AiTaskName = keyof typeof aiTasks
+export const zRunTaskRequest = z.discriminatedUnion('task', [
+  z.object({
+    task: z.literal('extractTitle'),
+    input: aiTasks.extractTitle.input,
+  }),
+])
 
-const taskNames = Object.keys(aiTasks) as [AiTaskName, ...AiTaskName[]]
+export const zRunTaskResponse = z.discriminatedUnion('task', [
+  z.object({
+    success: z.literal(true),
+    task: z.literal('extractTitle'),
+    data: aiTasks.extractTitle.output,
+  }),
+])
 
-export const zRunTaskRequest = z
-  .object({ task: z.enum(taskNames), input: z.string() })
-  .superRefine((body, ctx) => {
-    const result = aiTasks[body.task].input.safeParse(body.input)
-    if (result.success) {
-      return
-    }
-    for (const issue of result.error.issues) {
-      ctx.addIssue({ code: 'custom', message: issue.message, path: ['input'] })
-    }
-  })
+export type RunTaskRequest = z.infer<typeof zRunTaskRequest>
