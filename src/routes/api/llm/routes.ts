@@ -10,7 +10,6 @@ import { sha256 } from '@/utils'
 
 import {
   handleExtractTitle,
-  handleExtractTitleLegacy,
   handleRunTask,
   validateRunTask,
   validateTitleInputOpenApi,
@@ -31,15 +30,11 @@ const useLLMCache = useCache({
   maxAge: 60 * 60 * 24,
 })
 
-export const llmLegacy = factory.createApp()
 export const llm = factory.createApp()
 export const llmV2 = factory.createApp()
 
-llmLegacy.use('*', useLLMLogger, useLLMCache, useAiErrorHandler())
 llm.use('*', useLLMLogger, useLLMCache, useAiErrorHandler())
 llmV2.use('*', useLLMLogger, useAiErrorHandler())
-
-llmLegacy.post('/extractTitle', handleExtractTitleLegacy)
 
 llm.post(
   '/extractTitle',
