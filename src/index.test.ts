@@ -10,6 +10,16 @@ describe('Basic functionality', () => {
     expect(response.status).toBe(404)
   })
 
+  it.each(['/config/maccms', '/config/danmuicu', '/proxy/api/v2/search/anime'])(
+    'returns 404 for the removed %s endpoint',
+    async (path) => {
+      const response = await makeUnitTestRequest(
+        new Request(`http://example.com${path}`)
+      )
+      expect(response.status).toBe(404)
+    }
+  )
+
   it('serves an OpenAPI document that describes the zod route schemas', async () => {
     const request = new Request('http://example.com/docs')
     const response = await makeUnitTestRequest(request)
