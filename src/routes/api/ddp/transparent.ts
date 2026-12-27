@@ -1,8 +1,6 @@
 import { factory } from '@/factory'
 
-export const ddpTransparent = factory.createApp()
-
-ddpTransparent.all('*', async (c) => {
+export const ddpTransparent = factory.createMiddleware(async (c) => {
   const service = c.env.DDP_SERVICE
 
   const target = new URL(c.req.url)
