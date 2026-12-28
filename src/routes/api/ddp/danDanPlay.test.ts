@@ -157,4 +157,39 @@ describe('DanDanPlay API', () => {
     const forwardedRequest = fetchMock.mock.calls[0][0]
     expect(forwardedRequest.headers.get('da-authenticated')).toBe('1')
   })
+
+  it('forwards a collect POST with its body and only its own da-authenticated header', async () => {
+    const post = (user: AuthUser | null) =>
+      makeUnitTestRequest(
+        new Request(createTestUrl('/ddp/collect/comments'), {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'da-authenticated': 'forged',
+          },
+          body: '{"v":1}',
+        }),
+        { app: createAppWithUser(user) }
+      )
+    await post(null)
+    await post({ id: 'user-1' } as AuthUser)
+
+    const [anonymous, signedIn] = fetchMock.mock.calls.map(
+      ([request]) => request
+    )
+    expect(anonymous.url).toBe('http://example.com/collect/comments')
+    expect(anonymous.method).toBe('POST')
+    expect(await anonymous.text()).toBe('{"v":1}')
+    expect(anonymous.headers.get('da-authenticated')).toBeNull()
+    expect(signedIn.headers.get('da-authenticated')).toBe('1')
+  })
+
+  it('forwards nothing but a POST to collect', async () => {
+    const response = await makeUnitTestRequest(
+      new Request(createTestUrl('/ddp/collect/comments')),
+      { app: createAppWithUser(null) }
+    )
+    expect(response.status).toBe(404)
+    expect(fetchMock).not.toHaveBeenCalled()
+  })
 })
