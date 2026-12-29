@@ -1,5 +1,3 @@
-// Production also answers under this path on the website's hostname (see the routes in
-// wrangler.json), for networks where the API's own hostnames do not resolve.
 const WEBSITE_PREFIX = '/api'
 
 export async function serveWebsitePrefix(
