@@ -1,4 +1,4 @@
-const WEBSITE_PREFIX = '/api'
+const WEBSITE_PREFIX = '/core'
 
 export async function serveWebsitePrefix(
   request: Request,
