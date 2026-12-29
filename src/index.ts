@@ -16,6 +16,7 @@ import { getIsTestEnv } from '@/utils/getIsTestEnv'
 
 import { api } from './routes/api/routes'
 import { serializeError } from './utils/serializeError'
+import { serveWebsitePrefix } from './utils/websitePrefix'
 
 const app = factory.createApp()
 
@@ -108,7 +109,7 @@ app.onError((error, c) => {
   return c.json({ message, success: false }, { status: 500 })
 })
 
-export default Sentry.withSentry((env: Env) => {
+const handler = Sentry.withSentry((env: Env) => {
   const { id: versionId } = env.CF_VERSION_METADATA
 
   return {
@@ -131,3 +132,8 @@ export default Sentry.withSentry((env: Env) => {
     enabled: !getIsTestEnv(),
   }
 }, app)
+
+export default {
+  fetch: (request: Request, env: Env, ctx: ExecutionContext) =>
+    serveWebsitePrefix(request, (served) => handler.fetch(served, env, ctx)),
+}

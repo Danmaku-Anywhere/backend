@@ -126,6 +126,10 @@
         {
           "pattern": "api.danmaku-staging.weeblify.app",
           "custom_domain": true
+        },
+        {
+          "pattern": "danmaku-api-staging.weeblify.app",
+          "custom_domain": true
         }
       ],
       "r2_buckets": [
@@ -207,6 +211,14 @@
         {
           "pattern": "api.danmaku.weeblify.app",
           "custom_domain": true
+        },
+        {
+          "pattern": "danmaku-api.weeblify.app",
+          "custom_domain": true
+        },
+        {
+          "pattern": "danmaku.weeblify.app/api/*",
+          "zone_name": "weeblify.app"
         }
       ],
       "r2_buckets": [
