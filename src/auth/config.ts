@@ -53,6 +53,7 @@ async function createAuth(env: Env) {
     emailAndPassword: {
       enabled: true,
       minPasswordLength: 6,
+      revokeSessionsOnPasswordReset: true,
       sendResetPassword: async ({ user, token }) => {
         const resetUrl = `${baseURL}/pages/reset-password?token=${token}`
         const emailService = await getOrCreateEmailService(env)
